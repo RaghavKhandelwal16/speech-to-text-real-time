@@ -101,10 +101,3 @@ python -m pytest -v
 ```
 
 ---
-
-## Cloud Deployment (Render / Railway / Fly.io)
-
-This repository includes both `Dockerfile` and `render.yaml`:
-1. Push this repository to GitHub.
-2. On **Render**, click **New + -> Blueprint**, select your GitHub repo, and Render will automatically provision PostgreSQL (`polyglot-speech-db`) and deploy the Docker web service (`polyglot-speech-studio`).
-3. Or deploy the `Dockerfile` directly to **Railway** / **Fly.io** with a managed PostgreSQL `DATABASE_URL` environment variable.
