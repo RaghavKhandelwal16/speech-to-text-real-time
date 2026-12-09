@@ -1,0 +1,17 @@
+.env.example
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.sqlite
+*.sqlite3
+data/
+models/
+backend/.venv/
+.venv/
+frontend/node_modules/
+frontend/dist/
+backend/static/
+.pytest_cache/
+*.log

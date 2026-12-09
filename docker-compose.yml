@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: speech_to_text
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d speech_to_text"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      DATABASE_URL: "postgresql+psycopg2://postgres:postgrespassword@db:5432/speech_to_text"
+      WHISPER_MODEL: "whisper-base"
+      WHISPER_QUANTIZATION: "int8"
+      PRELOAD_MODELS: "false"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+    volumes:
+      - model_cache:/root/.cache/huggingface
+      - piper_models:/app/models
+
+volumes:
+  pgdata:
+  model_cache:
+  piper_models:
